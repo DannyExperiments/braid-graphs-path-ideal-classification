@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "braid_graphs_path_ideal_classification",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

@@ -1,0 +1,1 @@
+PASS: 511 oriented paths;  167306 signature/flip checks

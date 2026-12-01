@@ -1,0 +1,5 @@
+name = "braid_graphs_path_ideal_classification"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"

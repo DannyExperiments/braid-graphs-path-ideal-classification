@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\raggedbottom
+\emergencystretch=2em
+\title{A path-poset classification of triangle-free braid graphs}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+The braid graphs of simply-laced triangle-free Coxeter systems are exactly the undirected cover graphs of ideal lattices of finite posets whose Hasse graphs are path forests. The proof constructs a reduced link for every oriented path.
+\end{abstract}
+\maketitle
+See \cite{source} for the original problem.
+
+The prior diameter equality and distributive-lattice representation are credited to the NORCOM announcement. The affine A2 companion gives an independent geometric proof of a consequence of Billey--Chau--Liu, Theorem 1.3.
+
+\section*{The theorem and its proof}
+
+A finite graph occurs if and only if it is the undirected Hasse diagram of the order-ideal lattice of a finite poset whose undirected Hasse diagram is a disjoint union of paths (isolated vertices allowed). In particular, a single path component is realized by a link in a Coxeter system whose diagram is a tree. The empty poset gives a one-vertex braid graph. This is not a classification in the presence of Coxeter triangles.
+
+\subsection*{Exact source}
+
+Barnes--Breland--Ernst--Perry, \emph{Braid graphs in simply-laced triangle-free Coxeter systems are median}, \href{https://arxiv.org/pdf/2408.16839v1\#page=22}{arXiv:2408.16839v1, \S{}9(8), printed and PDF p.22}: ``Can we classify the subclass of median graphs that arise as braid graphs in type \ensuremath{\Lambda} Coxeter systems?'' Here type \ensuremath{\Lambda} has all off-diagonal Coxeter labels 2 or 3 and no triangle of 3-edges. Braid moves are sts \ensuremath{\leftrightarrow} tst with m(s,t)=3; commutations are not included. The scope is finite rank, and the constructions below are finite rank.
+
+\subsection*{1. Exactly the local binary constraints}
+
+Use the source's link factorization and Cartesian product (Proposition 4.4), so consider a link with r braid shadows, starting at positions 1,3,...,2r-1 in a word of length 2r+1. Rank zero contributes a single vertex. The center i of a shadow has two possible letters, the endpoints of a Coxeter edge E\_i (Proposition 4.6). At consecutive centers E\_i=\{s,t\}, E\_\{i+1\}=\{t,u\} for distinct s,t,u. Proposition 4.7 gives exactly the following possibilities for the two centers and their intervening letter, written as triples:
+
+\smallskip\noindent centers\qquad intervening letter\par
+\smallskip\noindent s,u\qquad t\par
+\smallskip\noindent t,u\qquad s\par
+\smallskip\noindent s,t\qquad u\par
+
+In particular the only forbidden pair is (t,t); no assertion about nonadjacent coordinates is assumed. The first and last letters of a link are the other endpoint of the corresponding first/last support edge, by Proposition 4.6 and its end observation. The table and the two end rules reconstruct the entire word from its center letters.
+
+Label the two endpoints of E\_1 by 0,1 in either order. Then label each successive E\_\{i+1\} so that the labels of the common endpoint t in E\_i and E\_\{i+1\} are unequal. The forbidden pair is now either (0,1) or (1,0), exactly one per consecutive pair. In the first case put i<i+1 in a poset P; in the second put i+1<i. Take transitive closure. This oriented path is acyclic and has no redundant edges. The assignments satisfying the adjacent constraints are exactly the indicators of order ideals of P.
+
+A legal assignment and another that differs only at i have actual braid-adjacent representatives whenever the first assignment occurs. Indeed, for a neighbor of i to remain legal in both states, its center must be the endpoint not common to the two support edges. In the table the corresponding shared odd position is then the other endpoint of E\_i, in each of the two states. At a word end the end rule gives the same conclusion. Thus the two flanking letters of center i are both the alternative letter, and flipping that braid is legal and changes only center i. This also works for r=1 using the two end rules.
+
+The graph on ideal indicators with single-coordinate flips is connected: one may remove maximal elements one at a time to reach the empty ideal. Starting at an actual braid word, the preceding flip argument therefore realizes every ideal indicator. Conversely every actual word satisfies the constraints; the table makes the correspondence injective, and each braid move is one coordinate flip. This proves the graph is exactly the undirected Hasse diagram of J(P).
+
+\subsection*{2. Every oriented path is realized}
+
+Fix any prescribed sequence of forbidden unequal pairs (f\_i,g\_i), i=1,...,r-1, encoding any orientation of the path as above. Start with a 3-edge \{a,b\}, the link aba, and label the first support edge arbitrarily by 0,1. Inductively assume a link of length 2i+1, with support edges E\_1,...,E\_i and the desired preceding constraints. Let t be the endpoint of E\_i labeled f\_i. Both endpoints occur at the end of a representative, since applying a braid at the last shadow in some representative swaps its two final letters. Choose such a representative w ending in t.
+
+Adjoin a fresh simple generator u, connected only to t by a 3-edge, and append u,t to w. The expanded Coxeter diagram is a tree. The word w remains reduced in the standard parabolic subgroup. For a direct check of the two appended steps, use the standard Coxeter root length criterion in the basis of simple roots: multiplying a word on the right by a simple reflection increases length exactly when its simple root is sent to a positive root. Old generators preserve the coefficient of the new root alpha\_u. Thus w(alpha\_u) has that coefficient 1 and is positive. Also u(alpha\_t)=alpha\_t+alpha\_u, so w u(alpha\_t) has coefficient 1 on alpha\_u and is positive. Therefore w u t is reduced.
+
+Every old shadow is still available somewhere across the class by replaying old moves in the prefix; the final shadow is available in w u t because it ends in t u t. No even-start shadow can occur: Proposition 4.2 excludes any shadow overlapping an available one in two positions. All odd-start shadows are consequently the full list, and the extended word is again a link. Each old support edge is unchanged by Proposition 4.6, because its old braid is still witnessed; the new support edge is \{t,u\}. Label t in the new edge by g\_i. This creates precisely the requested forbidden pair. The induction constructs the whole link.
+
+For a disjoint union of paths use separate diagrams, and concatenate the corresponding reduced words in their Coxeter direct product. No braid uses two different factors, so the braid graph is the Cartesian product of the factor graphs, which is the cover graph of the ideal lattice of the disjoint union. This proves the converse.
+
+\subsection*{3. Diameter and cube dimension (Q4646, prior-announced)}
+
+For ideals A,B, remove A minus B in maximal-first order, then add B minus A in minimal-first order. Each intermediate set is an ideal and the distance is exactly |A symmetric-difference B|; the reverse inequality follows because one edge changes one element. Thus the indicator embedding is isometric into a cube of dimension
+\smallskip\noindent P\qquad . The empty and full ideals are distance\qquad P\qquad , so no lower\par
+dimension suffices, and the diameter is also |P|. In a path component the only complementary pair of ideals is empty/full, because a complementary pair must be constant on every cover edge. This also proves uniqueness of the diametrical pair for a link. These consequences are not counted as separate new catalog results.
+
+\subsection*{Scope and prior art (2026-11-30)}
+
+\smallskip\noindent\(\bullet\)\ Checked the \href{https://arxiv.org/abs/2408.16839}{arXiv record} and \href{https://www.grinnell.edu/user/brelandj}{Breland's publication list}: v1 is the only author paper version located, no journal edition identified. The local constraints, signature, and link decomposition come from that paper and its published predecessor, \href{https://www.sciencedirect.com/science/article/pii/S0195669824000167}{Awik--Breland--Cadman--Ernst}, which realizes Fibonacci cubes in a special family, not arbitrary oriented paths.\par
+\smallskip\noindent\(\bullet\)\ \href{https://danaernst.com/talks/NORCOM2025-Ernst.pdf\#page=37}{Ernst, NORCOM 2025 slides, PDF pp.37--38} already announce the diameter equality and distributive-lattice representation in the broader Delta\_m-avoiding setting. Those prior announcements are not novelty claims here. His \href{https://danaernst.com/talks/NAUFall2025-Ernst.pdf}{fall 2025 slides, closing slide} still ask for the additional restrictions and complete characterization; the indexed text was accessible although the full slide deck exceeded the browsing text limit.\par
+\smallskip\noindent\(\bullet\)\ \href{https://danaernst.com/scholarship/PariThesis.pdf}{Pari's 2026 thesis} proves medianity for a broader label-avoiding class, and the ending does not give the realization classification. Perry's 2024 thesis and the 2024 paper only pose the structural characterization. Searches for exact wording, distributive lattices and braid graphs, oriented paths, fence posets, and follow-ups by the authors did not locate the path-forest iff classification. Distributivity alone does not imply that the join-irreducible cover graph is a path forest, nor does it realize every such orientation; the prescribed-label fresh-leaf construction supplies the latter direction.\par
+\smallskip\noindent\(\bullet\)\ No assertion of publication priority, external review, or Lean formalization. The exact finite replay tests the constructive proof but is not a substitute for the argument.\par
+
+\section*{An independent geometric proof for affine type A2}
+
+In the simply-laced Coxeter system with diagram a triangle, every braid graph is the undirected cover graph of a finite distributive lattice. In particular every such graph is median. This establishes the rank-three case with a triangle in Barnes--Breland--Ernst--Perry's question. The unrestricted question for higher-rank simply-laced diagrams with triangles remains open here. \href{https://arxiv.org/pdf/2408.16839v1\#page=23}{Source, \S{}9 item (11)}
+
+\subsection*{Prior implication}
+
+The all-length affine result follows from Billey--Chau--Liu, Theorem 1.3, because four distinct residues are unavailable at rank three. This companion gives an independent geometric proof. [Literature review](../audits/LITERATURE.md)
+
+\subsection*{Minimal galleries make a plane graph with hexagonal faces}
+
+The affine Weyl group of type $\widetilde A_2$ acts simply transitively on the open triangles, called alcoves, of its affine reflection arrangement. Adjacent alcoves are reached by right multiplication by the corresponding simple generator. Fix alcoves s and t for the identity and the chosen group element. A reduced word is a shortest gallery from s to t. The distance between any two alcoves is the number of arrangement lines separating them. Every gallery must cross each separating line, and a generic straight segment between interior points attains the count by avoiding all intersections. \href{https://www.math.ucdavis.edu/~vazirani/AIM/Reading/ram.alcove_walk.pdf}{Affine alcove and length conventions}
+
+An alcove u lies on a shortest gallery from s to t exactly when it lies on the same side as s and t of every line that does not separate s and t. This follows by adding the counts of lines from s to u and then u to t. Each original separating line is counted once, and any extra line is counted twice. The union of the closures of eligible alcoves is consequently the closed convex polygon cut out by the common half-planes. The polygon is bounded because the arrangement includes parallel lines in each of three directions. Its sides follow arrangement lines. In particular the distance interval is a finite induced subgraph G of the honeycomb dual to the triangular arrangement. Adjacent eligible alcoves differ by one in distance from s. Orient each edge forward in that distance. Every vertex and every edge of G lies on an oriented s-to-t path.
+
+Every bounded face of G is a hexagonal face of the full honeycomb. Indeed, the polygon contains the centroids on any simple cycle of G and hence its whole bounded interior (the interior is contained in the convex hull of the cycle vertices). Every full-honeycomb centroid there avoids all arrangement lines. Its alcove is therefore on the required side of each boundary line, so it is eligible. Edges of the honeycomb inside the cycle are present by inducedness, so an omitted hexagonal region cannot enlarge a bounded face. Equivalently, the faces inside cycles are precisely those around interior vertices of the triangular arrangement. Both s and t are incident to the outer face. For s, at least one side of its triangle has t on the same side as s, since no point is on the exterior side of all three sides of a triangle. That side is on the boundary of the common polygon. The edge of the full honeycomb directed across it is omitted, leaving an arc from s into the exterior of the polygon without crossing G. The argument at t is identical. If s=t the braid graph is a singleton, so suppose s\ensuremath{\ne}t below.
+
+\subsection*{Face order on directed paths}
+
+Add one edge e\ensuremath{{}_0} from t back to s through the outer face. Work with the resulting embedding on the sphere. The two faces adjacent to e\ensuremath{{}_0} are distinct, because any directed path from s to t together with e\ensuremath{{}_0} is a cycle. Call the face on the left of e\ensuremath{{}_0} L and the one on its right R. Orient every dual edge corresponding to an original edge of G from its left incident face to its right incident face. Do not include the dual edge of e\ensuremath{{}_0}.
+
+This directed dual is acyclic. There are no loops, since every original edge lies in an s-to-t path and thus in a cycle with e\ensuremath{{}_0}. A simple directed dual cycle would be a Jordan curve crossing only original edges, with all crossing edges directed from one side to the other. Both sides contain a primal vertex because a crossed edge crosses the dual curve just once. Since every vertex is reachable from s and can reach t, s must be on the sending side and t on the receiving side. The curve avoids e\ensuremath{{}_0}, placing s and t on the same side. This contradiction proves acyclicity. The dual reachability order is therefore a partial order on faces.
+
+For a directed s-to-t path, its union with e\ensuremath{{}_0} is a directed simple cycle. The faces on its left form an order ideal of the dual, with L included and R excluded. Edges off the path and e\ensuremath{{}_0} have faces on the same side, and path edges have their left face in the ideal and right face outside it. This is precisely the ideal condition. Conversely, take any such ideal and assign value 1 to its faces and 0 to all others. Give each oriented edge, including e\ensuremath{{}_0}, the value on its left minus the value on its right. On each original edge this is 0 or 1 by the ideal condition, and on e\ensuremath{{}_0} it is 1. The values are an integral circulation, since contributions telescope around every vertex. It decomposes into directed cycles. The original graph is acyclic and e\ensuremath{{}_0} carries one unit, so there is exactly one directed cycle, giving the s-to-t path upon removing e\ensuremath{{}_0}. The ideal is uniquely recovered from the edge differences because the full dual is connected and the value on R is fixed.
+
+All these ideals correspond to all ideals of the induced reachability order after removing the forced down-set of L and the excluded up-set of R. The forced and excluded sets are disjoint because a path exists. This gives a finite distributive lattice. \href{https://arxiv.org/abs/1211.2189}{Related planar path-lattice framework}
+
+\subsection*{One face flip is one braid move}
+
+Each variable face is a bounded face of G and thus a six-cycle. Two ideals differing on that face alone have path edge indicators differing exactly on its boundary. The two paths therefore take complementary boundary arcs with the same endpoints: each oriented arc starts at the same incoming vertex and must end at the same outgoing vertex, since at every other boundary vertex the unchanged edges agree. More explicitly, each of the two exclusive edge sets is part of a simple path, and the signed differences form an oriented unit circulation around the hexagon. An alternation between the two exclusive edge sets can occur only at a local source or sink of the boundary. Here there is exactly one local source and sink directly: the three reflection lines through the hexagon center each separate s and t because the six eligible alcoves include alcoves on both sides of each line, and relative to those three lines s lies in exactly one of the six sectors. Distances to s along the boundary differ only by the separating status for these three lines, giving boundary levels a,a+1,a+2,a+3,a+2,a+1 in cyclic order. All other arrangement lines contribute the same count at the six alcoves. Thus both arcs have exactly three edges. Around the primal arrangement vertex the adjacent simple labels alternate between the two generators of its rank-two parabolic subgroup. The arcs are precisely the replacement aba\ensuremath{\leftrightarrow}bab. Conversely, a braid move gives the two three-edge arcs around one hexagon and toggles exactly that face in the dual ideal. All reduced words at this endpoint lie in one braid class by Matsumoto's theorem, since $\widetilde A_2$ has no distinct commuting generators. The identified graph is therefore exactly its braid graph.
+
+The cover graph of a finite ideal lattice is median. Its distance equals the size of the symmetric difference of the two ideals, by removing maximal elements of the difference and then adding minimal ones. For any triple the coordinatewise majority is an ideal and is the unique vertex in all three pairwise intervals. By the usual standard parabolic support property, this also settles the median question for words supported on at most three generators of any simply-laced system. For support with no triangle use the original theorem.
+
+\subsection*{Scope and reproducibility}
+
+The Node replay enumerated 10,624 reduced words in 514 braid classes through length 18 in $\widetilde A_2$, using the positive-root length test in the standard Coxeter representation. It tested the bipartite quadrangle condition and absence of three common neighbors of a vertex pair, and independently checked 22,290 triple interval intersections through length 12. These calculations are finite checks. The planar proof supplies the unbounded claim. Allie Pari's 2026 thesis proves medianity for \ensuremath{\Delta}\ensuremath{{}_m}-avoiding diagrams, which still excludes a triangle labeled 3,3,3. The original affine A\ensuremath{{}_2} example and the prior planar path framework supply context. The full affine A\ensuremath{{}_2} conclusion already follows from the earlier theorem in the prior implication above. \href{https://danaernst.com/scholarship/PariThesis.pdf\#page=37}{Pari, Theorem 4.9 and Corollary 4.10}
+
+\section*{Verification and disclosure}
+The Lean file supplies supporting checks for the adjacent binary constraints, including the flip criterion for a shared endpoint.
+Finite replays illustrate particular instances. The arguments above establish the general statements.
+The manuscript and its evidence have undergone internal AI-assisted review.
+\bibliographystyle{amsplain}
+\nocite{*}
+\bibliography{references}
+\end{document}
